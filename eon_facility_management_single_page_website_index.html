@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EON Facility Management Pvt Ltd</title>
+  <meta name="description" content="EON Facility Management Pvt Ltd – Temp & Permanent Staffing, Compliance Management, Payroll Outsourcing, Housekeeping & Facility Services across India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#12161f;           /* deep navy */
+      --card:#101623;         /* slightly lighter */
+      --muted:#8ea1b2;        /* muted text */
+      --pri:#3aa9ff;          /* primary accent */
+      --pri-2:#6fe3ff;        /* secondary accent */
+      --txt:#e9f1ff;          /* primary text */
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --shadow-soft:0 2px 10px rgba(0,0,0,.15);
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1200px 800px at 80% -10%,rgba(58,169,255,.18),transparent),radial-gradient(900px 600px at -10% 20%,rgba(111,227,255,.12),transparent),var(--bg);color:var(--txt)}
+    a{color:inherit;text-decoration:none}
+    .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(11,15,26,.7);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri-2));display:grid;place-items:center;font-weight:800;color:#001020;box-shadow:var(--shadow-soft)}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:12px;color:var(--muted);font-weight:600}
+    nav a:hover,nav a.active{color:var(--txt);background:rgba(255,255,255,.06)}
+    .cta{padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,var(--pri),var(--pri-2));color:#022337;font-weight:800;box-shadow:var(--shadow);}
+    /* Hero */
+    .hero{position:relative;padding:92px 0 64px;overflow:hidden}
+    .hero .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+    .badge{display:inline-flex;gap:10px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(58,169,255,.12);color:#9ed7ff;border:1px solid rgba(58,169,255,.25);font-weight:700}
+    h1{margin:10px 0 14px;font-size:clamp(28px,5vw,46px);line-height:1.1}
+    p.lead{color:#cfe3ff;font-size:1.1rem}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow-soft)}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+    .stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:14px;border-radius:16px;text-align:center}
+    .stat .big{font-size:22px;font-weight:800}
+    /* Sections */
+    section{padding:70px 0;border-top:1px solid rgba(255,255,255,.06)}
+    h2{margin:0 0 12px;font-size:clamp(22px,3.2vw,32px)}
+    .sub{color:var(--muted);margin-bottom:24px}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-soft)}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .chip{display:inline-block;margin:6px 6px 0 0;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#cfe3ff;font-weight:600;font-size:.9rem}
+    .list{margin:10px 0 0 0;padding:0 0 0 18px;color:#d6e8ff}
+    .list li{margin:6px 0}
+    /* Two columns */
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    /* Process */
+    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .step{position:relative;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .step:before{counter-increment:step;content:counters(step,'.');position:absolute;top:12px;right:14px;font-weight:800;color:#9ed7ff}
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0b1220;color:var(--txt)}
+    label{display:block;margin:10px 0 6px;color:#cfe3ff;font-weight:600}
+    button{cursor:pointer;border:0}
+    .btn{display:inline-flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,var(--pri),var(--pri-2));color:#06243a;font-weight:800;box-shadow:var(--shadow)}
+    /* Footer */
+    footer{padding:26px 0;color:#a6b5c6;border-top:1px solid rgba(255,255,255,.06)}
+    /* Responsive */
+    @media (max-width:1000px){.hero .grid,.cards,.two,.steps,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:720px){nav ul{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>
+          <div style="font-weight:900;letter-spacing:.3px">EON FACILITY MANAGEMENT PVT LTD</div>
+          <small style="color:var(--muted)">HR • Staffing • Compliance • Facilities</small>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about" class="active">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#sourcing">Sourcing</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="cta">Tell us about your needs</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container grid">
+      <div>
+        <span class="badge">Fast‑growing HR Start‑Up • Pan‑India</span>
+        <h1>End‑to‑End HR, Staffing & Compliance—made simple.</h1>
+        <p class="lead">From temp & permanent hiring to payroll outsourcing, housekeeping and compliance audits—we help you scale with confidence while you focus on core business.</p>
+        <div style="display:flex;gap:12px;margin-top:18px">
+          <a class="btn" href="#services">Explore Services</a>
+          <a class="btn" style="background:transparent;color:#cfe3ff;border:1px solid rgba(255,255,255,.18)" href="#contact">Request Proposal</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="big">5+ yrs</div><div class="small" style="color:var(--muted)">HR Ops & TA Experience</div></div>
+          <div class="stat"><div class="big">Pan‑India</div><div class="small" style="color:var(--muted)">Branch Network</div></div>
+          <div class="stat"><div class="big">Multi‑Sector</div><div class="small" style="color:var(--muted)">Retail • FMCG • E‑com • Pharma & more</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin-top:0">What we deliver</h3>
+        <ul class="list">
+          <li>Temp Staffing: recruitment, onboarding, training, payroll & compliance</li>
+          <li>Permanent Hiring: pre‑screened, skill‑tested, background‑verified candidates</li>
+          <li>Compliance Management: CLRA, PF, ESIC, MW, Factory, S&E, audits & advisory</li>
+          <li>Integrated Facilities: housekeeping & facility management</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container two">
+      <div>
+        <h2>About EON</h2>
+        <p class="sub">We provide customised HR solutions built from hands‑on experience in HR operations and talent acquisition. Our mentors from across the HR gamut help us continuously improve.</p>
+        <div class="card">
+          <h3>Business Lines</h3>
+          <span class="chip">Integrated Facilities</span>
+          <span class="chip">Permanent Hiring</span>
+          <span class="chip">Staffing Services</span>
+          <span class="chip">Compliance Management</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Industries We Serve</h3>
+        <p class="sub">Retail, Telecom, FMCG, E‑commerce, Manufacturing, Agro & Agriculture, Healthcare, Life‑sciences, Pharma and more.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span class="chip">Retail</span>
+          <span class="chip">Telecom</span>
+          <span class="chip">FMCG</span>
+          <span class="chip">E‑commerce</span>
+          <span class="chip">Manufacturing</span>
+          <span class="chip">Agro</span>
+          <span class="chip">Healthcare</span>
+          <span class="chip">Life‑sciences</span>
+          <span class="chip">Pharma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <p class="sub">Flexible, compliant and scalable solutions across the employee lifecycle.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Temp Staffing</h3>
+          <ul class="list">
+            <li>Recruitment support & unified exit</li>
+            <li>Seamless onboarding & documentation</li>
+            <li>Training & associate handholding</li>
+            <li>Payroll & compliance management</li>
+            <li>Customised solutions for scale‑ups</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Permanent Hiring</h3>
+          <ul class="list">
+            <li>Centralised TA team across 5+ cities</li>
+            <li>Pre‑screened & most‑qualified candidates</li>
+            <li>Skill tests & background checks (on request)</li>
+            <li>Extensive market research & skill mapping</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Compliance Management</h3>
+          <ul class="list">
+            <li>Record keeping & statutory remittances</li>
+            <li>PF, ESIC, CLRA, Minimum Wages, Factory</li>
+            <li>Shop & Establishment, Trade Licenses</li>
+            <li>Inspection assistance, audits & advisory</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Integrated Facilities</h3>
+          <ul class="list">
+            <li>Housekeeping & facilities management</li>
+            <li>Site‑ready, trained workforce</li>
+            <li>Standard operating procedures</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why">
+    <div class="container">
+      <h2>Why Choose EON</h2>
+      <div class="cards">
+        <div class="card"><h3>People‑Driven</h3><p class="sub">Built around people‑centric businesses with strong associate care.</p></div>
+        <div class="card"><h3>Multiple Channels</h3><p class="sub">Field sourcing, job portals, franchisee network & 5‑lakh+ database.</p></div>
+        <div class="card"><h3>Strong Compliance</h3><p class="sub">Dedicated experts and central client support for quick resolutions.</p></div>
+        <div class="card"><h3>Stable & Reliable</h3><p class="sub">Financially secure and trusted by leading Indian firms & MNCs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sourcing -->
+  <section id="sourcing">
+    <div class="container two">
+      <div class="card">
+        <h3>How We Source Talent</h3>
+        <ul class="list">
+          <li><strong>Field Sourcing (Feet‑on‑Street):</strong> Targeted headhunting, competition mapping, mass outreach via SMS/mailers/walk‑ins.</li>
+          <li><strong>Job Portals:</strong> Access to leading portals for speed and reach.</li>
+          <li><strong>Existing Database:</strong> 5,00,000+ resumes in our proprietary ATS.</li>
+          <li><strong>Franchisee Network:</strong> Sourcing & training partners across India.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Central Client Support</h3>
+        <ul class="list">
+          <li>Single helpdesk for clients & associates</li>
+          <li>Attendance, payroll & compliance coordination</li>
+          <li>Timely query resolution via dedicated team</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <h2>Associate Lifecycle</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Induction & Joining</h3>
+          <p class="sub">Doc validation & collection, verification, work orders, PF/ESIC/Insurance forms and bank account opening.</p>
+        </div>
+        <div class="step">
+          <h3>Onboarding & Support</h3>
+          <p class="sub">Handholding at Day‑15, Post‑first salary, Day‑15 post‑first salary, and post‑second salary.</p>
+        </div>
+        <div class="step">
+          <h3>Payroll & Compliance</h3>
+          <p class="sub">Challans, returns, wage notifications, gratuity & leave records, PT/LWF, audit readiness & statutory letters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact">
+      <div>
+        <h2>Tell us about your needs</h2>
+        <p class="sub">Share your requirements and our team will get back within one business day.</p>
+        <form id="contactForm">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" placeholder="Enter your name" required>
+
+          <label for="email">Work Email</label>
+          <input id="email" name="email" type="email" placeholder="name@company.com" required>
+
+          <label for="message">Requirements</label>
+          <textarea id="message" name="message" rows="6" placeholder="e.g., Need 50 warehouse associates in Pune within 2 weeks; night shift; PF/ESIC; onboarding support" required></textarea>
+
+          <div style="display:flex;gap:12px;margin-top:14px">
+            <button class="btn" type="submit">Send Inquiry</button>
+            <a class="btn" style="background:transparent;color:#cfe3ff;border:1px solid rgba(255,255,255,.18)" href="mailto:eonbusiness07@gmail.com?subject=Business%20Inquiry%20–%20EON&body=Hi%20EON%20team,%0A%0AWe%20are%20looking%20for...">Email Directly</a>
+          </div>
+          <p id="formMsg" class="sub" style="display:none;margin-top:10px"></p>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Contact</h3>
+        <p class="sub" style="margin:0 0 8px">Registered Office</p>
+        <p>Office No‑07, Raj Residency, Sadgurunager, Bhosari, Pune‑411039</p>
+        <p class="sub" style="margin:10px 0 0">Email</p>
+        <p><a href="mailto:eonbusiness07@gmail.com">eonbusiness07@gmail.com</a></p>
+        <p class="sub" style="margin:10px 0 0">Corporate/Branch Network</p>
+        <p>Pan‑India presence with central client support (HO Pune).</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div>© <span id="year"></span> EON Facility Management Pvt Ltd</div>
+      <div style="display:flex;gap:12px">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Active link highlight on scroll
+    const links = document.querySelectorAll('nav a');
+    const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+    const onScroll = () => {
+      const y = window.scrollY + 120;
+      sections.forEach((sec, i) => {
+        if(!sec) return;
+        const top = sec.offsetTop, bottom = top + sec.offsetHeight;
+        links[i].classList.toggle('active', y >= top && y < bottom);
+      });
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // Simple form handler (no backend): builds a mailto link
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:eonbusiness07@gmail.com?subject=Website Inquiry – ${encodeURIComponent(name)}&body=${body}`;
+      msg.style.display='block';
+      msg.textContent = 'Opening your email app… If nothing happens, click the “Email Directly” button.';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
